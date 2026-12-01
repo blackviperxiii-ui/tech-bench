@@ -56,7 +56,7 @@ export class CrashBoundary extends Component<{ children: ReactNode }, State> {
         <h1>Tech Bench hit a problem</h1>
         <p>Nothing was sent to the engine. Restart the app to keep working.</p>
         {report?.logPath && <p className="mini">Details were saved to {report.logPath}</p>}
-        <pre>{error.stack ?? String(error)}</pre>
+        <pre>{details(error)}</pre>
         <div className="bar">
           <button onClick={() => this.setState({ error: null, report: null, status: "" })}>Try again</button>
           <button onClick={this.copy} disabled={!report}>
