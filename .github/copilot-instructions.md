@@ -47,3 +47,15 @@ You don't need Notion access: the issue is your copy of the card.
 Load the vstack skills before you start (`npx skills add blackviperxiii-ui/vstack -g -y`, or read them from `https://github.com/blackviperxiii-ui/vstack/blob/main/skills/<name>/SKILL.md`). Do not copy them into this repo.
 - Every issue: `viper-mode` to plan and verify, `follow-through` from your start comment to the PR.
 - Before touching shared code: `blast-radius`. Bugs: `tdd`. PR body: `technical-writing`.
+
+## PR quality gate (2026-12-09)
+
+- **One Ready card per PR.** Cards start Draft; only Ready cards (with clear done-criteria) get built. Fuzzy or large work gets a scout pass first. Keep PRs small; no grab-bag PRs.
+- **Current code.** Before starting, and again before merge, pull the latest and confirm you're on current code. Each PR states the `beta` (or default-branch) SHA it started from and exactly what it was tested on.
+- **Real tests.** Tests must exercise real behavior (run the script or code against temp dirs or fixtures). Tests that only assert some text exists in a file don't count as proof.
+- **Independent review.** A different agent than the builder reviews every PR (Grok Bot or a second agent), plus the Cursor PR Router. `merge-ok` is added only after that review passes.
+- **No self-merging.** Builders never merge or approve their own PRs.
+- **WIP cap.** At most 3 open PRs per repo. Finish and fix existing PRs before opening new ones.
+- **Releases.** Merged work soaks on `beta`, with one manual beta release a week. Never promote `beta` to `main` without the maintainer's explicit say-so.
+- **Hold.** Never merge or approve PRs labeled `hold`.
+- **Precedence.** Where an earlier line in this file says an agent may squash-merge its own PR once CI is green, or that auto-merge or no review hold is fine, this section takes precedence.
